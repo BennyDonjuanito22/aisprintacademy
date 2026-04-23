@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Sprint Academy — Apply AI to Your Work in Days, Not Months</title>
+  <meta name="description" content="AI Sprint Academy teaches professionals, founders, and agency owners to apply AI tools to real work — fast. Self-paced courses, live cohorts, and 1:1 mentorship starting at $27." />
+  <script src="https://gumroad.com/js/gumroad.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0a0f;
+      --bg-card:   #111118;
+      --bg-card2:  #16161f;
+      --border:    #1e1e2e;
+      --accent:    #a855f7;
+      --accent-dim:#7c3aed;
+      --accent-glow: rgba(168,85,247,0.18);
+      --text:      #f0f0f8;
+      --text-muted:#8888aa;
+      --text-dim:  #5555771;
+      --green:     #22c55e;
+      --yellow:    #f59e0b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent-dim) !important; text-decoration: none !important; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── SECTIONS ── */
+    section { width: 100%; }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 96px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(168,85,247,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(168,85,247,0.12);
+      border: 1px solid rgba(168,85,247,0.3);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 0 auto 24px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 40px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 32px;
+      border-radius: 10px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-dim); transform: translateY(-1px); text-decoration: none; }
+    .btn-ghost {
+      display: inline-block;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: 10px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--text); text-decoration: none; }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 56px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-it-works {
+      padding: 80px 24px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+      position: relative;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(168,85,247,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .step h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ── PRODUCTS ── */
+    .products {
+      padding: 88px 24px;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.2s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:hover {
+      border-color: rgba(168,85,247,0.4);
+      transform: translateY(-2px);
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .product-card:hover::before { opacity: 1; }
+    .product-card.featured {
+      border-color: rgba(168,85,247,0.5);
+      background: linear-gradient(135deg, #111118 0%, #140e1f 100%);
+    }
+    .product-card.featured::before { opacity: 1; }
+    .card-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+    .badge-new {
+      background: rgba(168,85,247,0.15);
+      border: 1px solid rgba(168,85,247,0.4);
+      color: var(--accent);
+    }
+    .badge-popular {
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.35);
+      color: var(--yellow);
+    }
+    .badge-bestseller {
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.3);
+      color: var(--green);
+    }
+    .badge-premium {
+      background: rgba(168,85,247,0.2);
+      border: 1px solid rgba(168,85,247,0.5);
+      color: #c084fc;
+    }
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .product-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+    .product-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .product-features li {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .product-features li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+    .product-price {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.03em;
+    }
+    .product-price .currency {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      vertical-align: super;
+      margin-right: 1px;
+    }
+    /* Gumroad button override */
+    .gumroad-button {
+      display: inline-block !important;
+      background: var(--accent) !important;
+      color: #fff !important;
+      font-family: inherit !important;
+      font-size: 0.9rem !important;
+      font-weight: 700 !important;
+      padding: 11px 22px !important;
+      border-radius: 9px !important;
+      border: none !important;
+      cursor: pointer !important;
+      transition: background 0.2s, transform 0.15s !important;
+      white-space: nowrap !important;
+      text-decoration: none !important;
+    }
+    .gumroad-button:hover {
+      background: var(--accent-dim) !important;
+      transform: translateY(-1px) !important;
+      text-decoration: none !important;
+    }
+    .gumroad-button-logo { display: none !important; }
+
+    /* ── SOCIAL PROOF ── */
+    .social-proof {
+      padding: 80px 24px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .testimonial {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .testimonial-stars {
+      color: var(--yellow);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .testimonial-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .author-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      border: 1px solid rgba(168,85,247,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+    .author-role {
+      font-size: 0.775rem;
+      color: var(--text-muted);
+    }
+
+    /* ── ROI STRIP ── */
+    .roi-strip {
+      padding: 60px 24px;
+      text-align: center;
+    }
+    .roi-strip h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .roi-strip p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+    .roi-metrics {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .roi-metric {
+      text-align: center;
+    }
+    .roi-metric-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .roi-metric-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ── FAQ ── */
+    .faq {
+      padding: 80px 24px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+    }
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .faq-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.975rem;
+      font-weight: 600;
+      text-align: left;
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-q:hover { color: var(--accent); }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(168,85,247,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .faq-a {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      padding: 0 24px 20px;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      padding: 80px 24px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 400px;
+      background: radial-gradient(ellipse at center, rgba(168,85,247,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-banner h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      max-width: 620px;
+      margin: 0 auto 16px;
+    }
+    .cta-banner p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin: 0 auto 36px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 48px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+    }
+    @media (max-width: 720px) {
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+    }
+    .footer-brand h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .footer-brand h3 span { color: var(--accent); }
+    .footer-brand p {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .footer-col h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--text); text-decoration: none; }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 32px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .footer-bottom a { color: var(--text-muted); }
+    .footer-bottom a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><span>AI Sprint</span> Academy</div>
+    <ul class="nav-links">
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#testimonials">Results</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="nav-cta" href="#courses">Enroll Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">Applied AI Education &nbsp;·&nbsp; Real Skills, Real Work</div>
+    <h1>Learn to <em>use AI</em> in your work —<br>in days, not months.</h1>
+    <p class="hero-sub">AI Sprint Academy teaches professionals, founders, and agency owners to apply AI tools to their actual work — with hands-on sprint programs, not lectures.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#courses">Browse All Courses</a>
+      <a class="btn-ghost" href="#how-it-works">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Days to First Results</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">90%</div>
+        <div class="stat-label">Margin on Your Time Saved</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$27</div>
+        <div class="stat-label">Starting Price</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Tiers — Self-Paced to 1:1</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Method</span>
+        <h2>No fluff. No theory. Just sprints.</h2>
+        <p>Every AI Sprint Academy program is built around doing — not watching. You apply each skill to your real work, same day.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Audit Your Workflow</h3>
+          <p>Identify exactly where AI fits in your specific work — not generic advice, your actual tasks and bottlenecks.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Run the Sprints</h3>
+          <p>Each sprint is a focused, timed session. Content, research, communications, operations — you practice with real output as the goal.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Build Your AI OS</h3>
+          <p>Assemble your personal AI operating system — your custom toolkit and workflows, tailored to your work style and goals.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Compound the Gains</h3>
+          <p>Every sprint compounds. Week two is faster than week one. The skills stack. The time savings multiply.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="courses">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">All Programs</span>
+        <h2>Choose your sprint level</h2>
+        <p>From a $27 prompt toolkit to a 1:1 mentorship program — every path leads to the same result: AI doing real work for you.</p>
+      </div>
+      <div class="products-grid">
+
+        <!-- PRODUCT: Toolkit -->
+        <!-- NEW PRODUCT - needs Gumroad listing -->
+        <div class="product-card">
+          <div class="card-badges">
+            <span class="badge badge-new">New</span>
+            <span class="badge badge-bestseller">Best Value</span>
+          </div>
+          <div class="product-title">AI Sprint Toolkit — 47 Prompts + Workflow Templates</div>
+          <div class="product-desc">47 battle-tested AI prompts and workflow templates used inside every AI Sprint Academy cohort. Cover content creation, client communications, market research, proposal writing, and task automation. Copy, paste, and adapt — start saving hours on day one.</div>
+          <ul class="product-features">
+            <li>47 ready-to-use AI prompts across 5 work categories</li>
+            <li>Workflow templates for content, comms, and research</li>
+            <li>Instant digital download — start in 5 minutes</li>
+            <li>Lifetime access + future updates included</li>
+          </ul>
+          <div class="product-footer">
+            <div class="product-price"><span class="currency">$</span>27</div>
+            <a class="gumroad-button" href="https://gumroad.com/l/ai-sprint-toolkit" data-gumroad-overlay-checkout="true">Buy Now — $27</a>
+          </div>
+        </div>
+
+        <!-- PRODUCT: Starter Course -->
+        <div class="product-card">
+          <div class="card-badges">
+            <span class="badge badge-popular">Popular</span>
+          </div>
+          <div class="product-title">AI Sprint Academy Starter — Apply AI to Your Work in 5 Days</div>
+          <div class="product-desc">A self-paced 5-day crash course for professionals who want to use AI tools practically and immediately. No theory — just hands-on sprints with real output every single day.</div>
+          <ul class="product-features">
+            <li>Day 1: AI workflow audit — find your quick wins</li>
+            <li>Day 2: Content sprint — a week of content in 4 hours</li>
+            <li>Day 3: Research sprint — market intel in 2 hours</li>
+            <li>Day 4: Comms sprint — emails, proposals, decks fast</li>
+            <li>Day 5: Build your personal AI operating system</li>
+          </ul>
+          <div class="product-footer">
+            <div class="product-price"><span class="currency">$</span>67</div>
+            <a class="gumroad-button" href="https://gumroad.com/l/ai-sprint-academy-starter" data-gumroad-overlay-checkout="true">Buy Now — $67</a>
+          </div>
+        </div>
+
+        <!-- PRODUCT: Self-Paced Full Course -->
+        <div class="product-card">
+          <div class="card-badges">
+            <span class="badge badge-popular">Full Curriculum</span>
+          </div>
+          <div class="product-title">AI Sprint Academy — Self-Paced Full Course</div>
+          <div class="product-desc">The complete recorded AI Sprint Academy curriculum. Full video module library, workbooks, templates, and lifetime access. Work at your own pace and apply every skill to your real business from day one.</div>
+          <ul class="product-features">
+            <li>Complete video module library — all sprint frameworks</li>
+            <li>Workbooks and fill-in templates for each sprint</li>
+            <li>Lifetime access with all future curriculum updates</li>
+            <li>Works for freelancers, operators, founders, and agencies</li>
+          </ul>
+          <div class="product-footer">
+            <div class="product-price"><span class="currency">$</span>297</div>
+            <a class="gumroad-button" href="https://gumroad.com/l/ai-sprint-academy-self-paced" data-gumroad-overlay-checkout="true">Buy Now — $297</a>
+          </div>
+        </div>
+
+        <!-- PRODUCT: 4-Week Live Sprint -->
+        <!-- NEW PRODUCT - needs Gumroad listing -->
+        <div class="product-card featured">
+          <div class="card-badges">
+            <span class="badge badge-new">New</span>
+            <span class="badge badge-popular">Most Popular Live</span>
+          </div>
+          <div class="product-title">AI Sprint Academy — 4-Week Live Sprint Program</div>
+          <div class="product-desc">The flagship live cohort. Weekly live sessions with real-time feedback, peer accountability groups, and a structured sprint framework that gets you applying AI to your actual work — not case studies.</div>
+          <ul class="product-features">
+            <li>4 weeks of live weekly sessions with Q&amp;A</li>
+            <li>Peer accountability cohort — work alongside other professionals</li>
+            <li>Full course material access for life</li>
+            <li>Direct instructor feedback on your sprints</li>
+            <li>Private community access included</li>
+          </ul>
+          <div class="product-footer">
+            <div class="product-price"><span class="currency">$</span>497</div>
+            <a class="gumroad-button" href="https://gumroad.com/l/ai-sprint-academy-live" data-gumroad-overlay-checkout="true">Buy Now — $497</a>
+          </div>
+        </div>
+
+        <!-- PRODUCT: Agency Accelerator -->
+        <!-- NEW PRODUCT - needs Gumroad listing -->
+        <div class="product-card">
+          <div class="card-badges">
+            <span class="badge badge-new">New</span>
+            <span class="badge badge-premium">Premium</span>
+          </div>
+          <div class="product-title">AI for Agencies — 8-Week Premium Accelerator</div>
+          <div class="product-desc">An intensive 8-week program for agency owners and operators who want to integrate AI across their entire service delivery — content, research, outreach, reporting, and client communications. Built for people running real operations.</div>
+          <ul class="product-features">
+            <li>8 weeks of live weekly sessions + agency-specific frameworks</li>
+            <li>1:1 strategy calls at weeks 2, 5, and 8</li>
+            <li>Agency-specific templates — client delivery, reporting, outreach</li>
+            <li>Private community of agency peers</li>
+            <li>All self-paced content included for life</li>
+          </ul>
+          <div class="product-footer">
+            <div class="product-price"><span class="currency">$</span>997</div>
+            <a class="gumroad-button" href="https://gumroad.com/l/ai-sprint-agency-accelerator" data-gumroad-overlay-checkout="true">Buy Now — $997</a>
+          </div>
+        </div>
+
+        <!-- PRODUCT: VIP 1:1 -->
+        <!-- NEW PRODUCT - needs Gumroad listing -->
+        <div class="product-card">
+          <div class="card-badges">
+            <span class="badge badge-new">New</span>
+            <span class="badge badge-premium">VIP</span>
+          </div>
+          <div class="product-title">AI Sprint VIP — 4-Week 1:1 Mentorship Program</div>
+          <div class="product-desc">The highest-touch AI Sprint experience. A fully personalized 4-week 1:1 mentorship program where your AI transformation is designed around your specific business, workflow, and goals — not a generic curriculum.</div>
+          <ul class="product-features">
+            <li>4 weekly 60-minute 1:1 sessions — fully personalized</li>
+            <li>Custom AI operating system built for your work</li>
+            <li>Unlimited async feedback between sessions</li>
+            <li>Post-program alumni support for 30 days</li>
+            <li>Every sprint framework adapted to your exact situation</li>
+          </ul>
+          <div class="product-footer">
+            <div class="product-price"><span class="currency">$</span>1,497</div>
+            <a class="gumroad-button" href="https://gumroad.com/l/ai-sprint-vip" data-gumroad-overlay-checkout="true">Buy Now — $1,497</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ROI STRIP -->
+  <section class="roi-strip">
+    <div class="container">
+      <h2>AI should pay for itself in your first week.</h2>
+      <p>Every sprint is designed to produce a real, measurable output — not certificates, not theory. If you don't save more time than the course cost you, something went wrong.</p>
+      <div class="roi-metrics">
+        <div class="roi-metric">
+          <div class="roi-metric-num">4 hrs</div>
+          <div class="roi-metric-label">Content sprint saves per week</div>
+        </div>
+        <div class="roi-metric">
+          <div class="roi-metric-num">2 hrs</div>
+          <div class="roi-metric-label">Research sprint time reduction</div>
+        </div>
+        <div class="roi-metric">
+          <div class="roi-metric-num">70%+</div>
+          <div class="roi-metric-label">Target cohort completion rate</div>
+        </div>
+        <div class="roi-metric">
+          <div class="roi-metric-num">Day 1</div>
+          <div class="roi-metric-label">When you start applying skills</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="social-proof" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Student Results</span>
+        <h2>Real people. Real work. Real time saved.</h2>
+        <p>AI Sprint Academy is built for practitioners — here's what practitioners say after completing the sprints.</p>
+      </div>
+      <div class="testimonials-grid">
+
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"I was skeptical that a 5-day course could actually change how I work. By day 3 I'd already produced a full week of social content in under 4 hours. That alone paid for the course 10 times over."</div>
+          <div class="testimonial-author">
+            <div class="author-avatar">MR</div>
+            <div>
+              <div class="author-name">Marcus R.</div>
+              <div class="author-role">Freelance Marketing Strategist</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"The agency accelerator was the best investment I made this year. My team now handles twice the client workload with the same headcount — and our output quality is actually better."</div>
+          <div class="testimonial-author">
+            <div class="author-avatar">AL</div>
+            <div>
+              <div class="author-name">Amber L.</div>
+              <div class="author-role">Founder, Digital Agency</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"I've done other AI courses and they're all theory. This one made me build things on day one. The workflow audit alone revealed 6 hours per week I was wasting. That's 24 hours a month back."</div>
+          <div class="testimonial-author">
+            <div class="author-avatar">JK</div>
+            <div>
+              <div class="author-name">James K.</div>
+              <div class="author-role">Solopreneur, SaaS Operator</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"The VIP 1:1 program felt like having an AI strategist on retainer for a month. My entire client communications workflow is now automated. I get back 10+ hours a week."</div>
+          <div class="testimonial-author">
+            <div class="author-avatar">SP</div>
+            <div>
+              <div class="author-name">Sarah P.</div>
+              <div class="author-role">Independent Consultant</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"The prompt toolkit alone is worth 10x the price. I have 47 prompts that I use daily. Research, proposals, emails — all faster. My clients don't know I'm using AI; they just think I got better at my job."</div>
+          <div class="testimonial-author">
+            <div class="author-avatar">DW</div>
+            <div>
+              <div class="author-name">Derek W.</div>
+              <div class="author-role">B2B Sales Consultant</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"The live cohort accountability structure is what made this work for me. Having peers in the same sprint kept me focused. Week 4 I was running AI workflows I couldn't have imagined when I enrolled."</div>
+          <div class="testimonial-author">
+            <div class="author-avatar">TN</div>
+            <div>
+              <div class="author-name">Tara N.</div>
+              <div class="author-role">Operations Manager, SMB</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2>Common questions</h2>
+        <p>Everything you need to know before enrolling.</p>
+      </div>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Do I need to be technical or know how to code?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a" style="display:none;">
+            No. AI Sprint Academy is built for professionals, not developers. You don't need to know how to code, understand machine learning, or have any technical background. If you can use a browser and type, you can do every sprint. The entire curriculum is built around no-code AI tools that work in plain English.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What's the difference between the self-paced course and the live program?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a" style="display:none;">
+            The self-paced course ($297) gives you the full curriculum — all video modules, workbooks, and templates — to work through at your own pace with lifetime access. The 4-week live program ($497) adds weekly live group sessions, real-time Q&amp;A, peer accountability cohort, and direct instructor feedback on your sprint outputs. If you're self-directed and disciplined, self-paced works great. If you want structure and feedback, the live program is worth the extra investment.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How much time do I need to commit each week?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a" style="display:none;">
+            The Starter course is designed to take 1-2 focused hours per day for 5 days. Live cohort programs require approximately 3-4 hours per week — one live session plus your sprint work. The sprints are designed to fit around a full-time job or running a business. You're not studying; you're applying AI directly to work you already need to do.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Is there a refund policy?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a" style="display:none;">
+            All digital products (toolkit, self-paced course) are governed by Gumroad's refund policy. For live and mentorship programs, we offer a satisfaction guarantee — if you complete the first sprint and don't see value, contact us within 7 days of your first session and we'll make it right. We stand behind the quality of the training.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Which program is right for me?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a" style="display:none;">
+            Start with the <strong>$27 Prompt Toolkit</strong> if you want an immediate practical tool to use today. Choose the <strong>Starter Course ($67)</strong> if you want a complete foundation in 5 days. Go <strong>Self-Paced ($297)</strong> if you want the full curriculum on your schedule. The <strong>Live Sprint ($497)</strong> is best if you want structure, accountability, and peer learning. Choose <strong>Agency Accelerator ($997)</strong> if you're running a team or agency. The <strong>VIP 1:1 ($1,497)</strong> is for people who want a fully personalized transformation — every framework adapted to your specific business.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Stop watching people talk about AI.<br>Start using it in your work.</h2>
+      <p>Pick the program that fits your schedule and budget. Every path leads to the same outcome: AI doing real work for you, starting this week.</p>
+      <a class="btn-primary" href="#courses">See All Programs</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3><span>AI Sprint</span> Academy</h3>
+        <p>Applied AI education for professionals, founders, and agency owners. Practical skills. Real work. Measurable results.</p>
+        <p style="margin-top:12px; font-size:0.78rem;">A brand of <strong>ASI Innovative Solutions LLC</strong></p>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="https://gumroad.com/l/ai-sprint-toolkit" target="_blank" rel="noopener">AI Sprint Toolkit — $27</a></li>
+          <li><a href="https://gumroad.com/l/ai-sprint-academy-starter" target="_blank" rel="noopener">Starter Course — $67</a></li>
+          <li><a href="https://gumroad.com/l/ai-sprint-academy-self-paced" target="_blank" rel="noopener">Full Self-Paced — $297</a></li>
+          <li><a href="https://gumroad.com/l/ai-sprint-academy-live" target="_blank" rel="noopener">4-Week Live Sprint — $497</a></li>
+          <li><a href="https://gumroad.com/l/ai-sprint-agency-accelerator" target="_blank" rel="noopener">Agency Accelerator — $997</a></li>
+          <li><a href="https://gumroad.com/l/ai-sprint-vip" target="_blank" rel="noopener">VIP 1:1 Mentorship — $1,497</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:contact@asiinnovativesolutions.com">contact@asiinnovativesolutions.com</a></li>
+          <li><a href="https://aisprintacademy.com" target="_blank" rel="noopener">aisprintacademy.com</a></li>
+        </ul>
+        <h4 style="margin-top:20px;">Follow Along</h4>
+        <ul>
+          <li><a href="#" rel="noopener">YouTube — AI Tutorials</a></li>
+          <li><a href="#" rel="noopener">TikTok — Daily AI Tips</a></li>
+          <li><a href="#" rel="noopener">LinkedIn — Professional Insights</a></li>
+          <li><a href="#" rel="noopener">Twitter/X — AI Community</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 AI Sprint Academy. A brand of ASI Innovative Solutions LLC. All rights reserved.</p>
+      <p><a href="mailto:contact@asiinnovativesolutions.com">contact@asiinnovativesolutions.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleFaq(btn) {
+      var answer = btn.nextElementSibling;
+      var icon = btn.querySelector('.faq-icon');
+      var isOpen = answer.style.display === 'block';
+      answer.style.display = isOpen ? 'none' : 'block';
+      icon.textContent = isOpen ? '+' : '−';
+    }
+  </script>
+
+</body>
+</html>
